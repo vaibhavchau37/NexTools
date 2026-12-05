@@ -1,6 +1,6 @@
 # NexTools — Real-Time AI Tools Directory
 
-**NexTools** is a full-stack, real-time AI tools directory combining the task-first discovery UI of **There’s An AI For That** (`free.theresanaiforthat.com`) with the structured taxonomy and resources of **AIxploria** (`aixploria.com/en/ultimate-list-ai/`), powered by **Supabase Realtime** and an **automated daily market sync** via GitHub Actions.
+**NexTools** is a full-stack, real-time AI tools directory featuring task-first discovery, structured category indexing, live community reviews, and an interactive AI ecosystem map, powered by **Supabase Realtime** and an **automated daily market sync** via GitHub Actions.
 
 ---
 

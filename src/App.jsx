@@ -44,7 +44,7 @@ const ITEMS_PER_PAGE = 15;
 
 function DirectoryApp() {
   const [activeTab, setActiveTab] = useState('directory'); // 'directory' | 'free' | 'agents' | 'top' | 'resources' | 'stacks' | 'favorites'
-  const [freeMode, setFreeMode] = useState(true); // Starts in green Free mode like free.theresanaiforthat.com
+  const [freeMode, setFreeMode] = useState(true); // Starts in green Free mode
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'en');
   const [customTools, setCustomTools] = useState(() => {
     const saved = localStorage.getItem('customTools');
@@ -62,7 +62,7 @@ function DirectoryApp() {
   const [selectedTag, setSelectedTag] = useState('');
   const [timelineFilter, setTimelineFilter] = useState('all');
   const [sortBy, setSortBy] = useState('votes');
-  const [viewMode, setViewMode] = useState('feed'); // 'feed' (TAAFT rows) | 'grid' | 'timeline' | 'ultimate' (Aixploria blocks)
+  const [viewMode, setViewMode] = useState('feed'); // 'feed' | 'grid' | 'timeline' | 'ultimate'
   const [currentPage, setCurrentPage] = useState(1);
 
   const [selectedTool, setSelectedTool] = useState(null);
@@ -262,7 +262,7 @@ function DirectoryApp() {
     } else if (activeTab === 'agents') {
       list = list.filter((t) => t.category === 'ai-agents' || t.tags.includes('ai-agent') || t.tags.includes('gpts'));
     } else if (freeMode && activeTab === 'directory') {
-      // In Free Mode, prioritize Free, Freemium & Open Source (like free.theresanaiforthat.com)
+      // In Free Mode, prioritize Free, Freemium & Open Source
       list = list.filter((t) => t.pricing !== 'Paid');
     }
 
@@ -463,9 +463,9 @@ function DirectoryApp() {
                 {/* Exact TAAFT Hero */}
                 {activeTab === 'directory' && (
                   <section className="taaft-hero">
-                    <div className="taaft-eyebrow">aiexplore.directory / {freeMode ? 'free-mode' : 'all-tools'}</div>
+                    <div className="taaft-eyebrow">nextools.directory / {freeMode ? 'free-mode' : 'all-tools'}</div>
                     <h1 className="taaft-brand-title">
-                      {isFr ? 'IL Y A UNE IA POUR ÇA' : "THERE'S AN AI FOR THAT"}
+                      {isFr ? 'NEXTOOLS • ANNUAIRE IA' : 'NEXTOOLS • AI DIRECTORY'}
                     </h1>
 
                     {/* Spotlight Card */}
@@ -744,7 +744,7 @@ function DirectoryApp() {
                         className="btn-secondary"
                         style={{ height: 28, border: 'none', background: viewMode === 'ultimate' ? 'var(--bg-elevated)' : 'transparent' }}
                         onClick={() => setViewMode('ultimate')}
-                        title="Aixploria Category Blocks"
+                        title="Category Blocks View"
                       >
                         <Columns3 size={13} /> Categories
                       </button>
