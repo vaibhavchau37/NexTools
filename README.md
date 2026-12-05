@@ -163,6 +163,17 @@ npm run dev
 
 ---
 
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | React 18, Vite 6, Lucide Icons, Custom CSS Design System |
+| **Database & Realtime** | Supabase (PostgreSQL, Row Level Security, RPC Functions, WebSockets) |
+| **Automation** | GitHub Actions (Daily Cron), Node.js 22 |
+| **Market Data Feeds** | GitHub Search API, Hugging Face Spaces API, OpenRouter Models API, Hacker News Algolia API |
+
+---
+
 ## Automated Daily Market Sync (GitHub Actions)
 
 The workflow [`.github/workflows/daily-ai-sync.yml`](.github/workflows/daily-ai-sync.yml) runs automatically every day at **06:00 UTC** using **Node.js 22**.
@@ -173,6 +184,37 @@ To enable it in your GitHub repository:
    - `SUPABASE_URL`
    - `SUPABASE_SERVICE_ROLE_KEY`
 3. You can also trigger a sync manually anytime via **Actions → Daily AI Tools & News Sync → Run workflow**.
+
+---
+
+## Environment Variables
+
+| Variable | Scope | Description |
+| :--- | :--- | :--- |
+| `VITE_SUPABASE_URL` | Client | Your Supabase Project URL (`https://<id>.supabase.co`). |
+| `VITE_SUPABASE_ANON_KEY` | Client | Public publishable/anon key (safe for browser use with RLS). |
+| `VITE_ADMIN_PIN` | Client | PIN to unlock the in-app Admin Approval Panel. |
+| `SUPABASE_URL` | Server / CI | Project URL used by `seed.mjs` and `auto-update.mjs`. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server / CI | Secret admin key for automated syncs (never expose to browser). |
+| `AUTO_APPROVE` | Server / CI | Optional (`true` by default). Set `false` to hold auto-fetched tools as `pending`. |
+
+---
+
+## Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the Vite development server. |
+| `npm run build` | Builds the production bundle into `dist/`. |
+| `npm run preview` | Previews the production build locally. |
+| `npm run sync` | Runs `scripts/auto-update.mjs` immediately using `.env`. |
+
+---
+
+## Security & Moderation
+
+- **Moderation Queue**: Public tool submissions via the **Launch** modal default to `status: 'pending'` and remain hidden from the public directory until approved in the **Admin Approval Panel** (Shield icon).
+- **Secrets Isolation**: `.env` is excluded via `.gitignore`, and the `SUPABASE_SERVICE_ROLE_KEY` is used only in local scripts and GitHub Actions Secrets.
 
 ---
 
